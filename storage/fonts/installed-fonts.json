@@ -1,0 +1,15 @@
+{
+    "khmeros": {
+        "normal": "khmeros_normal_efa6d9344c524376a7c6053b6f2ef5c0"
+    },
+    "notok": {
+        "normal": "\/home\/thim\/Documents\/1-IT\/backend-php\/tsms-desktop\/storage\/fonts\/notok_normal_b0a97834c658a11399423793944a599e",
+        "bold": "notok_bold_c7d89cb609a59b1309e41c5dd68dd19a"
+    },
+    "khmerosk": {
+        "normal": "khmerosk_normal_efa6d9344c524376a7c6053b6f2ef5c0"
+    },
+    "moulk": {
+        "normal": "moulk_normal_9f4564f516fed46d2764c32aa05836e3"
+    }
+}

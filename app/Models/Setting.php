@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Setting extends Model
+{
+    public const SCHOOL_NAME = 'school_name';
+
+    /**
+     * @var list<string>
+     */
+    protected $fillable = ['key', 'value'];
+
+    public static function get(string $key, ?string $default = null): ?string
+    {
+        $value = static::query()->where('key', $key)->value('value');
+
+        return $value === null || trim($value) === '' ? $default : $value;
+    }
+
+    public static function put(string $key, ?string $value): void
+    {
+        $value = $value === null ? '' : trim($value);
+
+        if ($value === '') {
+            static::query()->where('key', $key)->delete();
+
+            return;
+        }
+
+        static::query()->updateOrCreate(['key' => $key], ['value' => $value]);
+    }
+
+    /**
+     * The school name saved in Settings, falling back to the configured default.
+     */
+    public static function schoolName(): string
+    {
+        return static::get(static::SCHOOL_NAME) ?? (string) config('app.school_name', '');
+    }
+}

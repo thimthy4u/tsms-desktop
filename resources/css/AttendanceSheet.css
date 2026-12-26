@@ -1,0 +1,203 @@
+.attendance-status-options {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+    width: max-content;
+}
+
+.attendance-status-option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    min-height: 24px;
+    padding: 2px 7px;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 5px;
+    background: #fff;
+    color: #444;
+
+    font-family: inherit;
+    font-size: 11px;
+    line-height: 1.4;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.attendance-status-circle {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border: 1px solid #bfc4cc;
+    border-radius: 50%;
+}
+
+.attendance-status-option.is-selected {
+    background: var(--attendance-active-color);
+    border-color: var(--attendance-active-color);
+    color: #fff;
+    font-weight: 600;
+}
+
+.attendance-status-option.is-selected
+.attendance-status-circle {
+    background: #fff;
+    border-color: #fff;
+}
+
+.attendance-status-option:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.attendance-status-header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.attendance-status-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #17618b;
+}
+
+
+/* =====================================
+   Attendance table
+===================================== */
+
+.attendance-sheet-table .ant-table-thead > tr > th {
+    background: #edf7ff !important;
+    color: #17618b !important;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* =====================================
+   Mark All row
+===================================== */
+
+.attendance-sheet-table
+.ant-table-tbody
+> tr.attendance-bulk-row
+> td {
+    background: #ffffff;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.attendance-bulk-label {
+    color: #17618b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =====================================
+   Compact status buttons
+===================================== */
+
+.attendance-status-options {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+    width: max-content;
+}
+
+.attendance-status-option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    height: 25px;
+    min-width: 0;
+    padding: 2px 8px;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+
+    background: #ffffff;
+    color: #444444;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.2;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+/* Small circular indicator */
+
+.attendance-status-circle {
+    display: inline-block;
+    flex: 0 0 7px;
+    width: 7px;
+    height: 7px;
+
+    border: 1px solid #bfc4cc;
+    border-radius: 50%;
+    background: transparent;
+}
+
+/* Selected status */
+
+.attendance-status-option.is-selected {
+    background: var(--attendance-active-color);
+    border-color: var(--attendance-active-color);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.attendance-status-option.is-selected
+.attendance-status-circle {
+    background: #ffffff;
+    border-color: #ffffff;
+}
+
+/* Hover */
+
+.attendance-status-option:hover:not(:disabled) {
+    border-color: var(--attendance-active-color);
+}
+
+/* Mark All buttons remain white */
+
+.attendance-bulk-option {
+    background: #ffffff;
+    font-weight: 500;
+}
+
+/* Disabled */
+
+.attendance-status-option:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Keyboard focus */
+
+.attendance-status-option:focus-visible {
+    outline: 2px solid var(--attendance-active-color);
+    outline-offset: 2px;
+}
+
+/* =====================================
+   Student names
+===================================== */
+
+.attendance-secondary-name {
+    margin-top: 2px;
+    color: #888888;
+    font-size: 12px;
+}

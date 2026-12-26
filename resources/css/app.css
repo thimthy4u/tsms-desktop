@@ -1,0 +1,41 @@
+/* Present — Green */
+.attendance-present {
+    --attendance-color: #16a34a;
+}
+
+/* Absent — Red */
+.attendance-absent {
+    --attendance-color: #dc2626;
+}
+
+/* Late — Orange */
+.attendance-late {
+    --attendance-color: #d97706;
+}
+
+/* Excused — Blue */
+.attendance-excused {
+    --attendance-color: #2563eb;
+}
+
+/* Change only the selected button */
+.attendance-status
+.ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled) {
+    background: var(--attendance-color) !important;
+    border-color: var(--attendance-color) !important;
+    color: #fff !important;
+}
+
+/* Maintain selected color on hover */
+.attendance-status
+.ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled):hover {
+    background: var(--attendance-color) !important;
+    border-color: var(--attendance-color) !important;
+    color: #fff !important;
+}
+
+/* Maintain original Ant Design button borders */
+.attendance-status
+.ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled)::before {
+    background-color: var(--attendance-color) !important;
+}

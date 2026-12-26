@@ -1,0 +1,63 @@
+/* Khmer OS Siemreap — default Khmer font */
+@font-face {
+    font-family: 'KhmerOS';
+    src: url('/fonts/KhmerOS_siemreap.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Khmer display font used for document headings */
+@font-face {
+    font-family: 'Moul';
+    src: url('/fonts/Moul.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Noto Sans Khmer — fallback */
+@font-face {
+    font-family: 'Noto Sans Khmer';
+    src: url('/fonts/NotoSansKhmer-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Noto Sans Khmer';
+    src: url('/fonts/NotoSansKhmer-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Global Font */
+html,
+body,
+#app {
+    font-family: 'KhmerOS', 'Noto Sans Khmer', system-ui, sans-serif;
+}
+
+/* Ant Design Components */
+.ant-app,
+.ant-layout,
+.ant-menu,
+.ant-table,
+.ant-form,
+.ant-input,
+.ant-select,
+.ant-btn,
+.ant-modal,
+.ant-typography {
+    font-family: 'KhmerOS', 'Noto Sans Khmer', system-ui, sans-serif;
+}
+
+/* Form Elements */
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
