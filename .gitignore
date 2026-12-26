@@ -23,6 +23,9 @@
 /storage/*.key
 /storage/pail
 /vendor
+/nativephp/electron/dist
+/nativephp/electron/node_modules
+/dist
 _ide_helper.php
 Homestead.json
 Homestead.yaml
