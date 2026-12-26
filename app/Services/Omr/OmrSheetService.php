@@ -401,15 +401,21 @@ class OmrSheetService
         }
 
         if ($studentId !== null) {
-            $conflict = $assessment->omrSheets()
+            $other = $assessment->omrSheets()
                 ->where('student_id', $studentId)
                 ->whereKeyNot($sheet->id)
-                ->exists();
+                ->first();
 
-            if ($conflict) {
-                throw ValidationException::withMessages([
-                    'student_id' => 'That student already has another sheet in this assessment.',
-                ]);
+            if ($other) {
+                if ($other->image_path) {
+                    throw ValidationException::withMessages([
+                        'student_id' => 'That student already has another scanned sheet.',
+                    ]);
+                }
+
+                // Unused placeholder: take its code and remove it.
+                $sheet->sheet_code = $other->sheet_code;
+                $other->delete();
             }
         }
 

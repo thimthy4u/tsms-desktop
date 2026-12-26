@@ -24,6 +24,7 @@
         }
 
         @page { size: A4 portrait; margin: 0; }
+        * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         html, body { margin: 0; padding: 0; }
         body { font-family: 'KhmerOSK', sans-serif; color: #111; }
 
@@ -110,5 +111,11 @@
     <div class="abs footer">{{ $page['footer'] }}</div>
 </div>
 @endforeach
+<script>
+    window.addEventListener('load', async () => {
+        await document.fonts.ready;
+        window.print();
+    });
+</script>
 </body>
 </html>

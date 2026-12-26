@@ -472,6 +472,9 @@ const km = {
     "That student already has another sheet in this assessment.":
         "សិស្សនោះមានសន្លឹកផ្សេងទៀតក្នុងការវាយតម្លៃនេះរួចហើយ។",
 
+    "That student already has another scanned sheet.":
+        "សិស្សនោះមានសន្លឹកដែលបានស្កេនផ្សេងរួចហើយ។",
+
     // School settings
     School: "សាលារៀន",
     "School name": "ឈ្មោះសាលារៀន",

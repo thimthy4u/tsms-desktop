@@ -34,15 +34,13 @@ class OmrController extends Controller
         $this->authorizeAssessment($request, $assessment);
 
         try {
-            $pdf = $this->omrSheets->pdfOutput($assessment);
+            $data = $this->omrSheets->pdfData($assessment);
         } catch (ValidationException $exception) {
             return back()->with('error', collect($exception->errors())->flatten()->first());
         }
 
-        return response($pdf, 200, [
-            'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'inline; filename="omr-sheets-'.$assessment->id.'.pdf"',
-        ]);
+        // Printed by the browser: DomPDF cannot shape Khmer script.
+        return view('pdf.omr-sheets', $data);
     }
 
     public function upload(Request $request, Assessment $assessment)

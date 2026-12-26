@@ -172,7 +172,7 @@ class OmrWorkflowTest extends TestCase
         $this->assertDatabaseCount('omr_sheets', 0);
     }
 
-    public function test_sheet_pdf_is_generated_for_each_student(): void
+    public function test_sheet_print_page_is_generated_for_each_student(): void
     {
         $fixture = $this->fixture();
         $assessment = $fixture['assessment'];
@@ -182,8 +182,8 @@ class OmrWorkflowTest extends TestCase
         $response = $this->actingAs($fixture['admin'])->get('/assessments/'.$assessment->id.'/omr/sheets.pdf');
 
         $response->assertOk();
-        $this->assertStringStartsWith('%PDF', $response->getContent());
-        $this->assertStringContainsString('application/pdf', $response->headers->get('content-type'));
+        $response->assertViewIs('pdf.omr-sheets');
+        $response->assertSee('window.print()', false);
         $this->assertDatabaseCount('omr_sheets', 2);
     }
 
